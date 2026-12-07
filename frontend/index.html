@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 dashboard</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0;
+    font: 16px/1.5 system-ui, sans-serif; background: #eff5f3; color: #172d28 }
+  .dashboard { display: grid; grid-template-columns: clamp(84px, 20vw, 160px) minmax(0, 1fr);
+    min-height: 100vh; background: white }
+  main { width: min(100%, 1120px); margin-inline: auto; padding: clamp(16px, 4vw, 40px) }
+  .pinout { margin: 24px 0 0 }
+  .pinout img { display: block; max-width: 100%; height: auto }
+  .pinout figcaption { margin-top: 8px; color: #435950 }
+  h1 { margin: 0; font-size: clamp(26px, 7vw, 36px); line-height: 1.1 }
+  p { color: #435950 }
+  a { color: #14624b }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 6px; padding: clamp(8px, 2vw, 20px);
+    background: #f5f9f7; border-inline-end: 1px solid #d5e4df }
+  nav a { padding: 10px 6px; border-radius: 6px; font-weight: 600; text-decoration: none }
+  nav a:hover, nav a[aria-current=page] { background: #e1eee8; text-decoration: underline }
+  nav a:focus-visible { outline: 2px solid #168965; outline-offset: -2px }
+  .firmware-version { margin: 10px 6px 0; font-size: 0.8rem; overflow-wrap: anywhere }
+  .sensor-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px;
+    color: #435950; font-size: 0.8rem; font-variant-numeric: tabular-nums }
+  .sensor-chart canvas { display: block; width: 100%; height: 130px;
+    border: 1px solid #d5e4df; border-radius: 6px;
+    background: repeating-linear-gradient(to top, #f5f9f7 0 calc(25% - 1px), #d5e4df 0 25%) }
+  .sensor-scale { display: flex; flex-direction: column; justify-content: space-between; text-align: right }
+  .sensor-time { grid-column: 2; display: flex; justify-content: space-between }
+  .touch-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px }
+  .touch-charts section { padding: 12px; border: 1px solid #d5e4df; border-radius: 9px }
+  .touch-charts h2 { margin: 0; font-size: 1rem }
+  .touch-charts p { margin: 4px 0 10px }
+  button { border: 0; border-radius: 9px; padding: 11px 16px; background: #14624b;
+    color: white; font: inherit; font-weight: 650; cursor: pointer }
+  button:disabled { opacity: .65; cursor: wait }
+  button:focus-visible { outline: 3px solid #168965; outline-offset: 3px }
+  .update-form { display: grid; gap: 8px; max-width: 320px }
+  .update-form input { min-width: 0; padding: 8px; font: inherit; border: 1px solid #81968e;
+    border-radius: 6px }
+  .update-form button { justify-self: start }
+  [role=status] { margin: 18px 0 0; padding: 10px 12px; background: #eff5f3; border-radius: 9px }
+</style>
+<div id="app"></div>
+<!-- APP -->
+</html>
